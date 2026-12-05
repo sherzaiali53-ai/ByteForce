@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark navy start screen, same colour as the iPhone app (no white flash). -->
+    <style name="Theme.ByteForce" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bf_background</item>
+        <item name="android:statusBarColor">@color/bf_background</item>
+        <item name="android:navigationBarColor">@color/bf_background</item>
+        <item name="android:colorAccent">#E5CB96</item>
+    </style>
+    <color name="bf_background">#090B12</color>
+    <color name="ic_launcher_background">#C9A462</color>
+</resources>

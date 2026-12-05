@@ -1,0 +1,7 @@
+BYTEFORCE1
+C "Coffee" "☕"
+B 2026-11 500000
+E 45000 0 2026-11-03 "Lunch with friends"
+E 12000 1 2026-11-04 "Bus card"
+E 150000 2 2026-11-07 "English course book"
+E 30000 6 2026-11-10 "Latte"

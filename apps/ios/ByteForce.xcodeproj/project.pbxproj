@@ -1,0 +1,263 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0000000000000000000000C8 /* App.mm in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000A /* App.mm */; };
+		0000000000000000000000C9 /* Core.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000B /* Core.cpp */; };
+		00000000000000000000019A /* AppIcon60x60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000190 /* AppIcon60x60@2x.png */; };
+		00000000000000000000019B /* AppIcon60x60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000191 /* AppIcon60x60@3x.png */; };
+		00000000000000000000019C /* AppIcon76x76@2x~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000192 /* AppIcon76x76@2x~ipad.png */; };
+		00000000000000000000019D /* AppIcon83.5x83.5@2x~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000193 /* AppIcon83.5x83.5@2x~ipad.png */; };
+		0000000000000000000001FF /* PhoneCloud.mm in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000001F4 /* PhoneCloud.mm */; };
+		000000000000000000000200 /* phone.html in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000001F6 /* phone.html */; };
+		000000000000000000000201 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000E /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		00000000000000000000000A /* App.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = App.mm; sourceTree = "<group>"; };
+		00000000000000000000000B /* Core.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Core.cpp; sourceTree = "<group>"; };
+		00000000000000000000000C /* Core.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Core.h; sourceTree = "<group>"; };
+		00000000000000000000000E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		000000000000000000000010 /* iPhone-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "iPhone-Info.plist"; sourceTree = "<group>"; };
+		000000000000000000000015 /* Byte Force iPhone.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "Byte Force iPhone.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000190 /* AppIcon60x60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon60x60@2x.png"; sourceTree = "<group>"; };
+		000000000000000000000191 /* AppIcon60x60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon60x60@3x.png"; sourceTree = "<group>"; };
+		000000000000000000000192 /* AppIcon76x76@2x~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon76x76@2x~ipad.png"; sourceTree = "<group>"; };
+		000000000000000000000193 /* AppIcon83.5x83.5@2x~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon83.5x83.5@2x~ipad.png"; sourceTree = "<group>"; };
+		0000000000000000000001F4 /* PhoneCloud.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = PhoneCloud.mm; sourceTree = "<group>"; };
+		0000000000000000000001F5 /* PhoneCloud.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PhoneCloud.h; sourceTree = "<group>"; };
+		0000000000000000000001F6 /* phone.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = phone.html; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0000000000000000000000DE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000016 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000015 /* Byte Force iPhone.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		000000000000000000000017 = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000001F6 /* phone.html */,
+				0000000000000000000001F5 /* PhoneCloud.h */,
+				0000000000000000000001F4 /* PhoneCloud.mm */,
+				000000000000000000000193 /* AppIcon83.5x83.5@2x~ipad.png */,
+				000000000000000000000192 /* AppIcon76x76@2x~ipad.png */,
+				000000000000000000000191 /* AppIcon60x60@3x.png */,
+				000000000000000000000190 /* AppIcon60x60@2x.png */,
+				00000000000000000000000A /* App.mm */,
+				00000000000000000000000B /* Core.cpp */,
+				00000000000000000000000C /* Core.h */,
+				00000000000000000000000E /* Assets.xcassets */,
+				000000000000000000000010 /* iPhone-Info.plist */,
+				000000000000000000000016 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0000000000000000000000F0 /* ByteForceiPhone */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0000000000000000000000E8 /* Build configuration list for PBXNativeTarget "ByteForceiPhone" */;
+			buildPhases = (
+				0000000000000000000000DC /* Sources */,
+				0000000000000000000000DE /* Frameworks */,
+				0000000000000000000000DD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ByteForceiPhone;
+			productName = "Byte Force";
+			productReference = 000000000000000000000015 /* Byte Force iPhone.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2660;
+			};
+			buildConfigurationList = 00000000000000000000012E /* Build configuration list for PBXProject "ByteForce" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ru,
+				uz,
+				Base,
+			);
+			mainGroup = 000000000000000000000017;
+			productRefGroup = 000000000000000000000016 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0000000000000000000000F0 /* ByteForceiPhone */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0000000000000000000000DD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000200 /* phone.html in Resources */,
+				000000000000000000000201 /* Assets.xcassets in Resources */,
+				00000000000000000000019A /* AppIcon60x60@2x.png in Resources */,
+				00000000000000000000019B /* AppIcon60x60@3x.png in Resources */,
+				00000000000000000000019C /* AppIcon76x76@2x~ipad.png in Resources */,
+				00000000000000000000019D /* AppIcon83.5x83.5@2x~ipad.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0000000000000000000000DC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0000000000000000000001FF /* PhoneCloud.mm in Sources */,
+				0000000000000000000000C8 /* App.mm in Sources */,
+				0000000000000000000000C9 /* Core.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0000000000000000000000E6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = CF5SB5TYF7;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				INFOPLIST_FILE = "iPhone-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					WebKit,
+					"-framework",
+					UIKit,
+					"-framework",
+					CoreGraphics,
+					"-framework",
+					Security,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.byteforce.tracker.iphone;
+				PRODUCT_NAME = "Byte Force iPhone";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0000000000000000000000E7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = CF5SB5TYF7;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				INFOPLIST_FILE = "iPhone-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					WebKit,
+					"-framework",
+					UIKit,
+					"-framework",
+					CoreGraphics,
+					"-framework",
+					Security,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.byteforce.tracker.iphone;
+				PRODUCT_NAME = "Byte Force iPhone";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		00000000000000000000012C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+			};
+			name = Debug;
+		};
+		00000000000000000000012D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0000000000000000000000E8 /* Build configuration list for PBXNativeTarget "ByteForceiPhone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0000000000000000000000E6 /* Debug */,
+				0000000000000000000000E7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		00000000000000000000012E /* Build configuration list for PBXProject "ByteForce" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000012C /* Debug */,
+				00000000000000000000012D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000001 /* Project object */;
+}
