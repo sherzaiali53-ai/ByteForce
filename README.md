@@ -1,7 +1,7 @@
 # Byte Force: Personal Expense Tracker
 
 A C++17 console program that records daily expenses, checks a monthly budget and rewards saving.
-It works in three languages (English, Russian, Uzbek) and saves everything to a text file, so
+It works in three languages (English, Russian, Dari) and saves everything to a text file, so
 your data is still there the next time you run it.
 
 Final group project for **Computer Programming (4-CPR-10-386)**, Central Asian University,
