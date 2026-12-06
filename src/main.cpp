@@ -45,7 +45,7 @@ map<string, long long> budgets;           // "2026-11" -> 500000
 set<string> rewards;                      // months that already gave +100 XP
 vector<CustomCategory> customCategories;  // the user's own categories
 
-int lang = 0;                             // 0 = English, 1 = Russian, 2 = Uzbek
+int lang = 0;                             // 0 = English, 1 = Russian, 2 = Dari
 const string DATA = "byte_force_data.txt";  // the file where we save everything
 
 // 6 built-in categories + the user's own ones.
@@ -59,8 +59,8 @@ int categoryCount() {
 // =====================================================================
 
 // t() gets the same text in 3 languages and returns the one the user chose.
-string t(string en, string ru, string uz) {
-    return lang == 0 ? en : lang == 1 ? ru : uz;
+string t(string en, string ru, string fa) {
+    return lang == 0 ? en : lang == 1 ? ru : fa;
 }
 
 // Returns the name of category number n in the chosen language.
@@ -69,7 +69,7 @@ string category(int n) {
     const string names[3][6] = {                           // 2D array: [language][category]
         {"Food", "Transport", "Education", "Sport", "Entertainment", "Other"},
         {"Еда", "Транспорт", "Образование", "Спорт", "Развлечения", "Другое"},
-        {"Oziq-ovqat", "Transport", "Ta’lim", "Sport", "Ko‘ngilochar", "Boshqa"}};
+        {"خوراک", "ترانسپورت", "تحصیل", "ورزش", "سرگرمی", "دیگر"}};
     return names[lang][n];
 }
 
@@ -100,7 +100,7 @@ long long number(string prompt, long long lo, long long hi) {
         // !(in >> extra) -> nothing extra after it     ("12abc" fails)
         // lo..hi         -> it must be in the range    (menu 9 fails)
         if ((in >> n) && !(in >> extra) && n >= lo && n <= hi) return n;
-        cout << t("Enter a valid whole number.\n", "Введите корректное целое число.\n", "To‘g‘ri butun son kiriting.\n");
+        cout << t("Enter a valid whole number.\n", "Введите корректное целое число.\n", "یک عدد درست و کامل وارد کنید.\n");
     }
 }
 
@@ -140,9 +140,9 @@ string today() {
 // Asks for a month until it is valid.
 string askMonth() {
     while (true) {
-        string m = input(t("Month (YYYY-MM): ", "Месяц (ГГГГ-ММ): ", "Oy (YYYY-MM): "));
+        string m = input(t("Month (YYYY-MM): ", "Месяц (ГГГГ-ММ): ", "ماه (YYYY-MM): "));
         if (monthOK(m)) return m;
-        cout << t("Invalid month.\n", "Неверный месяц.\n", "Oy noto‘g‘ri.\n");
+        cout << t("Invalid month.\n", "Неверный месяц.\n", "ماه نادرست است.\n");
     }
 }
 
@@ -184,7 +184,7 @@ void persist() {
     if (!save())
         cout << t("WARNING: Could not save. Keep this program open and check folder permissions.\n",
                   "ВНИМАНИЕ: Не удалось сохранить. Проверьте права на папку.\n",
-                  "DIQQAT: Saqlanmadi. Papka ruxsatlarini tekshiring.\n");
+                  "هشدار: ذخیره نشد. اجازه‌های پوشه را بررسی کنید.\n");
 }
 
 // Reads the file when the program starts. Every line is checked.
@@ -232,8 +232,8 @@ bool load() {
 
 // Ask the user for a language (1-3).
 void chooseLanguage() {
-    cout << "\n1. 🇬🇧 English\n2. 🇷🇺 Русский\n3. 🇺🇿 O‘zbekcha\n";
-    lang = (int)number("Choose / Выберите / Tanlang (1-3): ", 1, 3) - 1;
+    cout << "\n1. 🇬🇧 English\n2. 🇷🇺 Русский\n3. 🇦🇫 دری\n";
+    lang = (int)number("Choose / Выберите / انتخاب کنید (1-3): ", 1, 3) - 1;
 }
 
 // Print one expense on one line. const& = no copy, and it can't be changed.
@@ -243,14 +243,14 @@ void show(const Expense& e, int i) {
 
 // Menu 2: show all expenses.
 void list() {
-    if (expenses.empty()) cout << t("No expenses yet.\n", "Расходов пока нет.\n", "Hali xarajat yo‘q.\n");
+    if (expenses.empty()) cout << t("No expenses yet.\n", "Расходов пока нет.\n", "هنوز هیچ مصرفی ثبت نشده است.\n");
     for (size_t i = 0; i < expenses.size(); ++i) show(expenses[i], (int)i + 1);
 }
 
 // Menu 4: monthly report - total, each category with %, budget, warnings.
 void report(string m) {
     long long sum = total(m);
-    cout << "\n--- " << m << " ---\n" << t("Total: ", "Всего: ", "Jami: ") << sum << " UZS\n";
+    cout << "\n--- " << m << " ---\n" << t("Total: ", "Всего: ", "مجموع: ") << sum << " UZS\n";
 
     // Add up the money for each category of this month.
     vector<long long> cats(categoryCount(), 0);
@@ -269,75 +269,82 @@ void report(string m) {
     // Budget part: remaining money and warnings.
     if (budgets.count(m)) {
         long long b = budgets[m];
-        cout << t("Budget: ", "Бюджет: ", "Budjet: ") << b << " UZS\n";
-        cout << t("Remaining: ", "Осталось: ", "Qoldiq: ") << b - sum << " UZS\n";
+        cout << t("Budget: ", "Бюджет: ", "بودجه: ") << b << " UZS\n";
+        cout << t("Remaining: ", "Осталось: ", "باقی‌مانده: ") << b - sum << " UZS\n";
         if (sum > b)
-            cout << t("WARNING: Monthly budget exceeded!\n", "ВНИМАНИЕ: Месячный бюджет превышен!\n", "DIQQAT: Oylik budjetdan oshdingiz!\n");
+            cout << t("WARNING: Monthly budget exceeded!\n", "ВНИМАНИЕ: Месячный бюджет превышен!\n", "هشدار: از بودجه ماهانه بیشتر مصرف کردید!\n");
         else if (sum >= b * 0.8)
-            cout << t("Careful: at least 80% of your budget is used.\n", "Осторожно: использовано не менее 80% бюджета.\n", "Ehtiyot bo‘ling: budjetning kamida 80% sarflandi.\n");
+            cout << t("Careful: at least 80% of your budget is used.\n", "Осторожно: использовано не менее 80% бюджета.\n", "احتیاط: حداقل 80% بودجه شما مصرف شده است.\n");
         if (cats[0] > b * 0.4)   // cats[0] = Food
-            cout << t("Tip: food exceeds 40% of your budget. Plan meals before spending.\n", "Совет: еда превышает 40% бюджета. Планируйте питание.\n", "Maslahat: ovqatga budjetning 40% dan ko‘pi ketdi. Oldindan reja qiling.\n");
+            cout << t("Tip: food exceeds 40% of your budget. Plan meals before spending.\n", "Совет: еда превышает 40% бюджета. Планируйте питание.\n", "مشوره: خوراک بیشتر از 40% بودجه شماست. پیش از خرج کردن، غذای خود را پلان کنید.\n");
     } else {
-        cout << t("Set a monthly budget to enable budget warnings.\n", "Задайте месячный бюджет для предупреждений.\n", "Ogohlantirishlar uchun oylik budjet belgilang.\n");
+        cout << t("Set a monthly budget to enable budget warnings.\n", "Задайте месячный бюджет для предупреждений.\n", "برای دیدن هشدارها، بودجه ماهانه تعیین کنید.\n");
     }
-    if (sum) cout << t("Largest category: ", "Главная категория: ", "Eng katta toifa: ") << category(top) << '\n';
+    if (sum) cout << t("Largest category: ", "Главная категория: ", "بزرگ‌ترین کتگوری: ") << category(top) << '\n';
 }
 
 // Menu 1: add a new expense (amount, category, date, note).
 void add() {
     if (expenses.size() >= 10000) {
-        cout << t("Record limit reached.\n", "Достигнут лимит записей.\n", "Yozuvlar chegarasiga yetildi.\n");
+        cout << t("Record limit reached.\n", "Достигнут лимит записей.\n", "به حد اعظمی ثبت‌ها رسیدید.\n");
         return;
     }
     Expense e;
-    e.amount = number(t("Amount (whole UZS): ", "Сумма (целые UZS): ", "Miqdor (butun so‘m): "), 1, 1000000000LL);
+    e.amount = number(t("Amount (whole UZS): ", "Сумма (целые UZS): ", "مبلغ (سوم، عدد کامل): "), 1, 1000000000LL);
 
     for (int i = 0; i < categoryCount(); i++) cout << i + 1 << ". " << category(i) << '\n';
-    e.category = (int)number(t("Category: ", "Категория: ", "Toifa: "), 1, categoryCount()) - 1;
+    e.category = (int)number(t("Category: ", "Категория: ", "کتگوری: "), 1, categoryCount()) - 1;
 
     // The date must be real and not in the future. Empty = today.
     while (true) {
-        e.date = input(t("Date YYYY-MM-DD (Enter = today): ", "Дата ГГГГ-ММ-ДД (Enter = сегодня): ", "Sana YYYY-MM-DD (Enter = bugun): "));
+        e.date = input(t("Date YYYY-MM-DD (Enter = today): ", "Дата ГГГГ-ММ-ДД (Enter = сегодня): ", "تاریخ YYYY-MM-DD (Enter = امروز): "));
         if (e.date.empty()) e.date = today();
         if (dateOK(e.date) && e.date <= today()) break;
-        cout << t("Invalid date or future date.\n", "Неверная или будущая дата.\n", "Sana noto‘g‘ri yoki kelajakda.\n");
+        cout << t("Invalid date or future date.\n", "Неверная или будущая дата.\n", "تاریخ نادرست است یا در آینده است.\n");
     }
     // A month that already got XP is closed: no new expenses there.
     if (rewards.count(e.date.substr(0, 7))) {
-        cout << t("This month is closed. No new expenses can be added.\n", "Этот месяц закрыт. Новые расходы добавить нельзя.\n", "Bu oy yopilgan. Yangi xarajat qo‘shib bo‘lmaydi.\n");
+        cout << t("This month is closed. No new expenses can be added.\n", "Этот месяц закрыт. Новые расходы добавить нельзя.\n", "این ماه بسته شده است. مصرف جدید اضافه نمی‌شود.\n");
         return;
     }
-    e.note = input(t("Note (optional): ", "Заметка (необязательно): ", "Izoh (ixtiyoriy): "));
+    e.note = input(t("Note (optional): ", "Заметка (необязательно): ", "یادداشت (اختیاری): "));
 
     expenses.push_back(e);   // put it in the list
     persist();               // save to the file right away
-    cout << t("Expense added.\n", "Расход добавлен.\n", "Xarajat qo‘shildi.\n");
+    cout << t("Expense added.\n", "Расход добавлен.\n", "مصرف اضافه شد.\n");
     report(e.date.substr(0, 7));
 }
 
-// Menu 3: search the text in date, category, amount and note.
+// Makes English letters small: "Latte" -> "latte". Used so search ignores big/small letters.
+string lower(string s) {
+    for (char& c : s)
+        if (c >= 'A' && c <= 'Z') c = (char)(c - 'A' + 'a');
+    return s;
+}
+
+// Menu 3: search the text in date, category, amount and note (big/small letters do not matter).
 void search() {
-    string q = input(t("Search date, category, amount or note: ", "Поиск: дата, категория, сумма или заметка: ", "Sana, toifa, miqdor yoki izohni qidiring: "));
+    string q = lower(input(t("Search date, category, amount or note: ", "Поиск: дата, категория, сумма или заметка: ", "جستجو در تاریخ، کتگوری، مبلغ یا یادداشت: ")));
     int found = 0;
     for (size_t i = 0; i < expenses.size(); i++) {
         const auto& e = expenses[i];
-        string s = e.date + " " + category(e.category) + " " + to_string(e.amount) + " " + e.note;
+        string s = lower(e.date + " " + category(e.category) + " " + to_string(e.amount) + " " + e.note);
         if (s.find(q) != string::npos) {   // find() returns npos when the text is not there
             show(e, (int)i + 1);
             found++;
         }
     }
-    cout << t("Matches: ", "Совпадений: ", "Topildi: ") << found << '\n';
+    cout << t("Matches: ", "Совпадений: ", "یافت شد: ") << found << '\n';
 }
 
 // Menu 5: set the budget of a month (saved in the map).
 void budget() {
     string m = askMonth();
     if (rewards.count(m)) {
-        cout << t("This month is closed.\n", "Этот месяц закрыт.\n", "Bu oy yopilgan.\n");
+        cout << t("This month is closed.\n", "Этот месяц закрыт.\n", "این ماه بسته شده است.\n");
         return;
     }
-    budgets[m] = number(t("Monthly budget (UZS): ", "Месячный бюджет (UZS): ", "Oylik budjet (so‘m): "), 1, 1000000000000LL);
+    budgets[m] = number(t("Monthly budget (UZS): ", "Месячный бюджет (UZS): ", "بودجه ماهانه (سوم): "), 1, 1000000000000LL);
     persist();
     report(m);
 }
@@ -345,10 +352,10 @@ void budget() {
 // Menu 6: XP and level. A past month under budget can be closed for +100 XP.
 void progress() {
     int xp = (int)rewards.size() * 100;                       // each rewarded month = 100 XP
-    cout << "\nXP: " << xp << " | " << t("Level: ", "Уровень: ", "Daraja: ") << 1 + xp / 300 << '\n';   // new level every 300 XP
+    cout << "\nXP: " << xp << " | " << t("Level: ", "Уровень: ", "سطح: ") << 1 + xp / 300 << '\n';   // new level every 300 XP
     cout << t("Earn 100 XP by closing a past month with recorded expenses below budget. Once closed, it cannot be changed.\n",
               "Получите 100 XP: закройте прошлый месяц с расходами ниже бюджета. После закрытия он недоступен для изменений.\n",
-              "O‘tgan oyni xarajatlar budjetdan kam bo‘lsa yoping va 100 XP oling. Yopilgan oy o‘zgartirilmaydi.\n");
+              "یک ماه گذشته را که مصرفش کمتر از بودجه بوده ببندید و 100 XP بگیرید. ماه بسته‌شده دیگر تغییر نمی‌کند.\n");
     string m = askMonth();
     bool has = false;
     for (const auto& e : expenses)
@@ -358,14 +365,14 @@ void progress() {
     if (m >= today().substr(0, 7) || !has || !budgets.count(m) || total(m) >= budgets[m] || rewards.count(m)) {
         cout << t("Not eligible: month must be past, have expenses, be below budget and not already rewarded.\n",
                   "Нельзя: месяц должен быть прошлым, содержать расходы ниже бюджета и ещё не иметь награды.\n",
-                  "Mos emas: oy o‘tgan, xarajatli, budjetdan kam va hali mukofotlanmagan bo‘lishi kerak.\n");
+                  "واجد شرایط نیست: ماه باید گذشته باشد، مصرف داشته باشد، کمتر از بودجه باشد و قبلاً جایزه نگرفته باشد.\n");
         return;
     }
-    cout << t("Close this month permanently?\n", "Закрыть этот месяц окончательно?\n", "Bu oyni butunlay yopasizmi?\n");
-    if (number(t("1 = Yes, 0 = Cancel: ", "1 = Да, 0 = Отмена: ", "1 = Ha, 0 = Bekor qilish: "), 0, 1) == 1) {
+    cout << t("Close this month permanently?\n", "Закрыть этот месяц окончательно?\n", "آیا این ماه را برای همیشه می‌بندید؟\n");
+    if (number(t("1 = Yes, 0 = Cancel: ", "1 = Да, 0 = Отмена: ", "1 = بله، 0 = لغو: "), 0, 1) == 1) {
         rewards.insert(m);
         persist();
-        cout << t("Well done! +100 XP.\n", "Отлично! +100 XP.\n", "Barakalla! +100 XP.\n");
+        cout << t("Well done! +100 XP.\n", "Отлично! +100 XP.\n", "آفرین! +100 XP.\n");
     }
 }
 
@@ -379,20 +386,20 @@ int main() {
     if (!load()) {   // broken file: stop, and do NOT overwrite it
         cerr << t("Data file is invalid. To protect it, the program will exit without saving.\n",
                   "Файл повреждён. Программа завершится без сохранения.\n",
-                  "Fayl noto‘g‘ri. Uni himoya qilish uchun dastur saqlamasdan yopiladi.\n");
+                  "فایل معلومات خراب است. برای محافظت از آن، برنامه بدون ذخیره بسته می‌شود.\n");
         return 1;
     }
 
     while (true) {   // the menu repeats until the user picks 0
         cout << "\n====================================\n BYTE FORCE | PERSONAL EXPENSE TRACKER\n====================================\n";
-        cout << "1. " << t("Add expense", "Добавить расход", "Xarajat qo‘shish")
-             << "\n2. " << t("Show expenses", "Показать расходы", "Xarajatlarni ko‘rish")
-             << "\n3. " << t("Search", "Поиск", "Qidirish")
-             << "\n4. " << t("Monthly report and habits", "Месячный отчёт и привычки", "Oylik hisobot va odatlar")
-             << "\n5. " << t("Set monthly budget", "Установить месячный бюджет", "Oylik budjet belgilash")
-             << "\n6. " << t("Savings rewards", "Награды за экономию", "Tejash mukofotlari")
-             << "\n7. " << t("Change language", "Сменить язык", "Tilni almashtirish")
-             << "\n0. " << t("Save and exit", "Сохранить и выйти", "Saqlash va chiqish") << '\n';
+        cout << "1. " << t("Add expense", "Добавить расход", "اضافه کردن مصرف")
+             << "\n2. " << t("Show expenses", "Показать расходы", "نمایش مصارف")
+             << "\n3. " << t("Search", "Поиск", "جستجو")
+             << "\n4. " << t("Monthly report and habits", "Месячный отчёт и привычки", "گزارش ماهانه و عادت‌ها")
+             << "\n5. " << t("Set monthly budget", "Установить месячный бюджет", "تعیین بودجه ماهانه")
+             << "\n6. " << t("Savings rewards", "Награды за экономию", "جوایز پس‌انداز")
+             << "\n7. " << t("Change language", "Сменить язык", "تغییر زبان")
+             << "\n0. " << t("Save and exit", "Сохранить и выйти", "ذخیره و خروج") << '\n';
 
         int choice = (int)number("> ", 0, 7);   // only 0-7 is accepted
         switch (choice) {
@@ -405,7 +412,7 @@ int main() {
             case 7: chooseLanguage();    break;
             case 0:
                 if (save()) return 0;    // saved: exit the program
-                cout << t("Save failed. Try again.\n", "Не удалось сохранить. Повторите.\n", "Saqlanmadi. Qayta urinib ko‘ring.\n");
+                cout << t("Save failed. Try again.\n", "Не удалось сохранить. Повторите.\n", "ذخیره نشد. دوباره کوشش کنید.\n");
         }
     }
 }
